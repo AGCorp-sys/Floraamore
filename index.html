@@ -455,6 +455,14 @@
     const grid = document.getElementById("catalogGrid");
     const searchInput = document.getElementById("search");
 
+    function getQuantities(product) {
+  if (product.category === "სპრეი") {
+    return [10, 20, 30];
+  }
+
+  return [25, 50, 100];
+}
+
     function money(value) {
       return new Intl.NumberFormat("ka-GE", { maximumFractionDigits: 0 }).format(value) + " ₾";
     }
@@ -473,7 +481,7 @@
       }
 
       grid.innerHTML = visible.map(product => {
-        const quantity = selectedQuantities[product.id] || 25;
+        const quantity = selectedQuantities[product.id] || getQuantities(product)[0];
         const total = quantity * product.price;
         const selectedImage = product.quantities[quantity] || product.image;
         return `
@@ -490,7 +498,7 @@
               <div class="description">${product.description}</div>
               <span class="quantity-label">რაოდენობა და ფოტო</span>
               <div class="quantity-options">
-                ${[25, 50, 100].map(q => `
+                ${getQuantities(product).map(q => `
                   <button class="qty ${quantity === q ? "active" : ""}" data-quantity="${q}" data-id="${product.id}">
                     ${q} ც.
                     <small>${money(q * product.price)}</small>
